@@ -2120,7 +2120,8 @@ VST_NO_OBS = {
 
 
 # Per-filter VST completion (done, required) for the sources with tracked
-# progress, from the user's own completion table (2026-09-17). A few source
+# progress, from the user's own completion table (2026-09-17; NGC 1068 and
+# ESO 428-G14 updated 2026-12-29). A few source
 # rows in that table had a second, RA/Dec-less continuation line -- extra
 # g/r-band pointings, inferred because every such stray value's denominator
 # is 6, a total that (in this data) only ever belongs to g or r -- i and
@@ -2133,11 +2134,11 @@ VST_COMPLETION = {
     "IC 1531":      {"g": (6, 6),   "r": (6, 6),   "i": (4, 4), "halpha": (15, 15)},
     "NGC 660":      {"g": (0, 6),   "r": (6, 6),   "i": (0, 4), "halpha": (1, 15)},
     "NGC 1052":     {"g": (6, 6),   "r": (6, 6),   "i": (4, 4), "halpha": (15, 15)},
-    "NGC 1068":     {"g": (6, 6),   "r": (6, 6),   "i": (2, 4), "halpha": (1, 15)},
+    "NGC 1068":     {"g": (6, 6),   "r": (6, 6),   "i": (4, 4), "halpha": (4, 15)},
     "NGC 1097":     {"g": (6, 8),   "r": (6, 8),   "i": (4, 4), "halpha": (15, 15)},
     "NGC 1433":     {"g": (6, 6),   "r": (6, 6),   "i": (4, 4), "halpha": (15, 15)},
     "PKS 0718-34":  {"g": (6, 6),   "r": (6, 6),   "i": (4, 4), "halpha": (15, 15)},
-    "ESO 428-G14":  {"g": (6, 6),   "r": (6, 6),   "i": (4, 4), "halpha": (8, 15)},
+    "ESO 428-G14":  {"g": (6, 6),   "r": (6, 6),   "i": (4, 4), "halpha": (11, 15)},
     "NGC 2992":     {"g": (12, 12), "r": (11, 12), "i": (4, 4), "halpha": (14, 15)},
     "NGC 3557":     {"g": (12, 12), "r": (12, 12), "i": (4, 4), "halpha": (15, 15)},
     "NGC 5643":     {"g": (6, 6),   "r": (6, 6),   "i": (4, 4), "halpha": (15, 15)},
