@@ -2,43 +2,52 @@
   background-image: none;
 }
 
+/* Header and footer take about 164px; fill the rest of a tall window. */
 .u-section-1 .u-sheet-1 {
-  min-height: 900px;
+  min-height: calc(100vh - 164px);
 }
 
 .u-section-1 .u-layout-wrap-1 {
-  margin-top: 60px;
-  margin-bottom: 60px;
+  margin-top: 10px;
+  margin-bottom: 10px;
 }
 
 .u-section-1 .u-layout-cell-1 {
-  min-height: 780px;
+  min-height: 0;
 }
 
 .u-section-1 .u-container-layout-1 {
-  padding: 30px;
+  padding: 10px 0;
 }
 
 .u-section-1 .u-text-1 {
   font-weight: 700;
-  font-size: 2.25rem;
+  font-size: 2rem;
   margin: 0;
 }
 
 .u-section-1 .u-text-2,
 .u-section-1 .u-text-4 {
   font-weight: 700;
-  margin: 34px auto 0;
+  font-size: 1.25rem;
+  margin: 18px auto 0;
 }
 
-.u-section-1 .u-text-3,
 .u-section-1 .u-text-5 {
-  margin: 14px 0 0;
+  font-size: 0.9375rem;
+  margin: 6px 0 0;
 }
 
-.u-section-1 .u-text-6 {
+/* Sized so that each title + reference fits on one line at laptop widths. */
+.u-section-1 .u-pub-list {
+  font-size: 0.9375rem;
   line-height: 1.6;
   margin: 6px 0 0;
+  padding-left: 24px;
+}
+
+.u-section-1 .u-pub-list li {
+  margin: 3px 0 0;
 }
 
 .u-section-1 .u-btn-1,
@@ -47,34 +56,11 @@
 .u-section-1 .u-btn-4 {
   background-image: none;
   padding: 0;
-  word-break: break-all;
-}
-
-@media (max-width: 1199px) {
-  .u-section-1 .u-sheet-1 {
-    min-height: 940px;
-  }
-}
-
-@media (max-width: 991px) {
-  .u-section-1 .u-sheet-1 {
-    min-height: 1000px;
-  }
 }
 
 @media (max-width: 767px) {
-  .u-section-1 .u-sheet-1 {
-    min-height: 1120px;
-  }
-
   .u-section-1 .u-container-layout-1 {
     padding-left: 10px;
     padding-right: 10px;
-  }
-}
-
-@media (max-width: 575px) {
-  .u-section-1 .u-sheet-1 {
-    min-height: 1320px;
   }
 }

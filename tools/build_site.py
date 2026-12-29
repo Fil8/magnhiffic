@@ -1796,11 +1796,17 @@ def build_sample(rows):
 # -------------------------------------------------------------- Publications
 
 # Papers using MAGNHIFFIC data itself. Add entries as (auth, title, url); the
-# page renders any number.
+# page renders any number, as a numbered list in this order. Keep it
+# chronological and append new papers at the end: numbering starts at 0
+# (Santana+25), so the NGC 3100 paper is number 1. The other sections below
+# are plain bullet lists.
 PUB_PROJECT = [
     ("Santana et al. (2025)",
      "MeerKAT discovery of an infalling cold gas tail on to the nearby barred spiral galaxy, NGC 5643",
      "https://ui.adsabs.harvard.edu/abs/2025MNRAS.540.2396S/abstract"),
+    ("Maccagni et al. (2026)",
+     "A MAGNHIFFIC cold-gas filament fuelling the nuclear activity of NGC 3100",
+     "https://scixplorer.org/abs/2026A%26A...716A.174M/abstract"),
 ]
 
 # Papers by others that USE MAGNHIFFIC observations, as distinct from
@@ -1846,39 +1852,30 @@ PUB_BACKGROUND = [
 ]
 
 
-def _pub_entries(papers):
-    entries = ""
-    for i, (auth, title, url) in enumerate(papers, 1):
-        entries += ('\n                    %s, %s<br>\n                    <br>'
-                    % (title, link(url, auth, i, external=True)))
-    return entries
+def _pub_list(papers, numbered=False):
+    """One <li> per paper, title then linked reference. Bullets, or numbers
+    counting from 0."""
+    tag, start = ("ol", ' start="0"') if numbered else ("ul", "")
+    items = "".join('\n                    <li>%s, %s</li>'
+                    % (title, link(url, auth, i, external=True))
+                    for i, (auth, title, url) in enumerate(papers, 1))
+    return ('\n                  <%s%s class="u-align-left u-text u-pub-list">%s'
+            '\n                  </%s>' % (tag, start, items, tag))
+
+
+def _pub_section(heading, papers):
+    """Heading plus bullet list, or nothing at all when the list is empty."""
+    if not papers:
+        return ""
+    return ('\n                  <h4 class="u-align-center u-text u-text-4">'
+            '%s</h4>%s' % (heading, _pub_list(papers)))
 
 
 def build_publications():
-    project_entries = _pub_entries(PUB_PROJECT)
-    using_entries = _pub_entries(PUB_USING)
-    precursor_entries = _pub_entries(PUB_PRECURSOR)
-    background_entries = _pub_entries(PUB_BACKGROUND)
-
-    # The middle section is dropped entirely when PUB_USING is empty, rather
-    # than leaving a heading with nothing under it.
-    using_block = ""
-    if PUB_USING:
-        using_block = (
-            '\n                  <h4 class="u-align-center u-text u-text-4">'
-            'Papers using MAGNHIFFIC observations</h4>'
-            '\n                  <p class="u-align-left u-text u-text-6">%s'
-            '\n                  </p>' % using_entries)
-
-    # Same treatment for the precursor list, which sits just above the
-    # background papers.
-    precursor_block = ""
-    if PUB_PRECURSOR:
-        precursor_block = (
-            '\n                  <h4 class="u-align-center u-text u-text-4">'
-            'Project precursor papers</h4>'
-            '\n                  <p class="u-align-left u-text u-text-6">%s'
-            '\n                  </p>' % precursor_entries)
+    project_entries = _pub_list(PUB_PROJECT, numbered=True)
+    using_block = _pub_section("Papers using MAGNHIFFIC observations", PUB_USING)
+    precursor_block = _pub_section("Project precursor papers", PUB_PRECURSOR)
+    background_entries = _pub_list(PUB_BACKGROUND)
 
     s1 = """<section class="u-black u-clearfix u-section-1" id="carousel_0fe1">
       <div class="u-clearfix u-sheet u-sheet-1">
@@ -1888,18 +1885,9 @@ def build_publications():
               <div class="u-container-style u-layout-cell u-size-60 u-layout-cell-1">
                 <div class="u-container-layout u-container-layout-1">
                   <h2 class="u-text u-text-1">Publications</h2>
-                  <h4 class="u-align-center u-text u-text-2">Project papers</h4>
-                  <p class="u-align-justify u-text u-text-3"><br>
-                    <br>
-                  </p>
-                  <p class="u-align-left u-text u-text-6">%s
-                  </p>%s%s
+                  <h4 class="u-align-center u-text u-text-2">Project papers</h4>%s%s%s
                   <h4 class="u-align-center u-text u-text-4">Background papers</h4>
-                  <p class="u-align-justify u-text u-text-5">The papers below present the molecular and ionised gas observations on which the MAGNHIFFIC sample selection is based.<br>
-                    <br>
-                  </p>
-                  <p class="u-align-left u-text u-text-6">%s
-                  </p>
+                  <p class="u-align-justify u-text u-text-5">The papers below present the molecular and ionised gas observations on which the MAGNHIFFIC sample selection is based.</p>%s
                 </div>
               </div>
             </div>
@@ -1916,43 +1904,52 @@ def build_publications():
   background-image: none;
 }
 
+/* Header and footer take about 164px; fill the rest of a tall window. */
 .u-section-1 .u-sheet-1 {
-  min-height: 900px;
+  min-height: calc(100vh - 164px);
 }
 
 .u-section-1 .u-layout-wrap-1 {
-  margin-top: 60px;
-  margin-bottom: 60px;
+  margin-top: 10px;
+  margin-bottom: 10px;
 }
 
 .u-section-1 .u-layout-cell-1 {
-  min-height: 780px;
+  min-height: 0;
 }
 
 .u-section-1 .u-container-layout-1 {
-  padding: 30px;
+  padding: 10px 0;
 }
 
 .u-section-1 .u-text-1 {
   font-weight: 700;
-  font-size: 2.25rem;
+  font-size: 2rem;
   margin: 0;
 }
 
 .u-section-1 .u-text-2,
 .u-section-1 .u-text-4 {
   font-weight: 700;
-  margin: 34px auto 0;
+  font-size: 1.25rem;
+  margin: 18px auto 0;
 }
 
-.u-section-1 .u-text-3,
 .u-section-1 .u-text-5 {
-  margin: 14px 0 0;
+  font-size: 0.9375rem;
+  margin: 6px 0 0;
 }
 
-.u-section-1 .u-text-6 {
+/* Sized so that each title + reference fits on one line at laptop widths. */
+.u-section-1 .u-pub-list {
+  font-size: 0.9375rem;
   line-height: 1.6;
   margin: 6px 0 0;
+  padding-left: 24px;
+}
+
+.u-section-1 .u-pub-list li {
+  margin: 3px 0 0;
 }
 
 .u-section-1 .u-btn-1,
@@ -1961,35 +1958,12 @@ def build_publications():
 .u-section-1 .u-btn-4 {
   background-image: none;
   padding: 0;
-  word-break: break-all;
-}
-
-@media (max-width: 1199px) {
-  .u-section-1 .u-sheet-1 {
-    min-height: 940px;
-  }
-}
-
-@media (max-width: 991px) {
-  .u-section-1 .u-sheet-1 {
-    min-height: 1000px;
-  }
 }
 
 @media (max-width: 767px) {
-  .u-section-1 .u-sheet-1 {
-    min-height: 1120px;
-  }
-
   .u-section-1 .u-container-layout-1 {
     padding-left: 10px;
     padding-right: 10px;
-  }
-}
-
-@media (max-width: 575px) {
-  .u-section-1 .u-sheet-1 {
-    min-height: 1320px;
   }
 }"""
     write_css("Publications.css", sec1)
