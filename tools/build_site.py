@@ -2223,12 +2223,10 @@ for _prog, _names in [
 
 
 def meerkat_status(name):
-    """Bold every assigned programme except OT6 -- those observations are
-    already acquired; OT6's aren't yet, per the user (2026-09-17)."""
+    """Bold every assigned programme: all the MeerKAT observations have been
+    acquired, OT6 included, per the user (2026-12-29)."""
     prog = MEERKAT_PROGRAMME.get(name, "")
-    if prog and "OT6" not in prog:
-        return "<b>%s</b>" % prog
-    return prog
+    return "<b>%s</b>" % prog if prog else ""
 
 
 def observations_table(groups):
