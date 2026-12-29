@@ -870,7 +870,7 @@ def home_sec2_css():
 
 HOME_BLURB = (
     'MAGNHIFFIC ("MeerKAT AGN HI Feeding &amp; Feedback Investigation Close-by") '
-    'is a survey of 22 nearby Active Galactic Nuclei (AGN) performing sensitive '
+    'is a project studying 22 nearby Active Galactic Nuclei (AGN) through sensitive '
     'observations of their neutral hydrogen (HI). MAGNHIFFIC investigates the '
     'typical column densities of the HI inflows and outflows involved in AGN '
     'feedback (10<sup>18-19</sup> cm<sup>-2</sup>) with kilo-parsec resolution, '
@@ -1020,7 +1020,7 @@ def build_home():
     </section>""" % (HOME_MORE.replace("{MEERKAT}", meerkat(1)),
                      star_nav(HOME_STAR), gal)
 
-    desc = ("MAGNHIFFIC: a MeerKAT survey of neutral hydrogen in 22 nearby "
+    desc = ("MAGNHIFFIC: a MeerKAT project studying neutral hydrogen in 22 nearby "
             "active galactic nuclei, probing AGN feeding and feedback.")
     html = page("Home", "Home.css", [hero, more], desc)
     write("Home.html", html)
@@ -1810,7 +1810,7 @@ PUB_PROJECT = [
 ]
 
 # Papers by others that USE MAGNHIFFIC observations, as distinct from
-# PUB_PROJECT (the survey's own papers). Add entries as (auth, title, url);
+# PUB_PROJECT (the project's own papers). Add entries as (auth, title, url);
 # the page renders any number, and the section disappears if the list is
 # emptied.
 PUB_USING = [
@@ -1897,7 +1897,7 @@ def build_publications():
     </section>""" % (project_entries, using_block, precursor_block,
                      background_entries)
 
-    desc = "Publications of the MAGNHIFFIC survey and the background papers behind its sample selection."
+    desc = "Publications of the MAGNHIFFIC project and the background papers behind its sample selection."
     write("Publications.html", page("Publications", "Publications.css", [s1], desc))
 
     sec1 = """ .u-section-1 {
@@ -2016,7 +2016,7 @@ def build_team():
 
 # ------------------------------------------------------- Public Data Release
 
-def build_public_data():
+def build_public_data(rows):
     s1 = """<section class="u-black u-clearfix u-section-1" id="carousel_0fe1">
       <div class="u-clearfix u-sheet u-sheet-1">
         <div class="u-clearfix u-expanded-width u-layout-wrap u-layout-wrap-1">
@@ -2033,13 +2033,17 @@ def build_public_data():
       </div>
     </section>"""
 
+    # Every source with a programme in MEERKAT_PROGRAMME has been observed.
+    observed = sum(r["name"] in MEERKAT_PROGRAMME for r in rows)
     body = (
-        'MAGNHIFFIC observations are on-going. Public data releases \u2014 HI data '
-        'cubes and moment maps of the survey targets \u2014 will be announced on this '
+        'MAGNHIFFIC observations are on-going: %d of the %d galaxies (%d%%) have '
+        'been observed with MeerKAT so far. Public data releases \u2014 HI data '
+        'cubes and moment maps of the project targets \u2014 will be announced on this '
         'page as they become available.&nbsp;<br>'
         '<br>Team members can access the internal data products via the '
         '%s page.&nbsp;'
-        % link("Data.html", "Team Data", 1))
+        % (observed, len(rows), round(100 * observed / len(rows)),
+           link("Data.html", "Team Data", 1)))
 
     s2 = """<section class="u-black u-clearfix u-section-2" id="carousel_1c2e">
       <div class="u-clearfix u-sheet u-sheet-1">
@@ -2082,7 +2086,7 @@ def build_contact():
         </p>
       </div>
     </section>"""
-    desc = "Contact the MAGNHIFFIC survey team."
+    desc = "Contact the MAGNHIFFIC project team."
     write("Contact.html", page("Contact", "Contact.css", [s1], desc))
     write_css("Contact.css", tpl_css("_contact_sec1.css") + """
 
@@ -2180,7 +2184,9 @@ def vst_status(name):
 
 # MeerKAT programme per source, as given by the user (2026-09-17). Sources
 # not listed here have no programme assigned yet -- blank cell, not a dash,
-# since that's still pending rather than a confirmed "none".
+# since they are still to be requested, in OT8 (user, 2026-12-29). Add a source
+# only once it has been observed: it is then shown in bold and counted as
+# observed on the Public Data Release page.
 MEERKAT_PROGRAMME = {}
 for _prog, _names in [
     ("MFS", ["NGC 1386", "NGC 1365", "NGC 1399", "Fornax A"]),
@@ -2197,7 +2203,7 @@ for _prog, _names in [
 
 
 def meerkat_status(name):
-    """Bold every assigned programme: all the MeerKAT observations have been
+    """Bold every assigned programme: all of those observations have been
     acquired, OT6 included, per the user (2026-12-29)."""
     prog = MEERKAT_PROGRAMME.get(name, "")
     return "<b>%s</b>" % prog if prog else ""
@@ -2427,10 +2433,10 @@ def build_data():
               tpl_css("_data_sec2.css"))
 
 
-# ---- Gallery (public): the two survey images, also shown on the Home strip
+# ---- Gallery (public): the two project images, also shown on the Home strip
 
 def build_public_gallery():
-    s1 = banner("carousel_ddcf", 1, "Gallery", "MAGNHIFFIC survey images.")
+    s1 = banner("carousel_ddcf", 1, "Gallery", "MAGNHIFFIC project images.")
 
     # Same markup as the Home strip: the title is a plain line above each
     # picture rather than the framework gallery's heading painted over it.
@@ -2444,7 +2450,7 @@ def build_public_gallery():
     </section>""" % gal
 
     write("Gallery.html", page("Gallery", "Gallery.css", [s1, s2],
-                               "MAGNHIFFIC survey images."))
+                               "MAGNHIFFIC project images."))
 
     sec2 = """ .u-section-2 {
   background-image: none;
@@ -2591,9 +2597,9 @@ def build_gallery():
     # over the image and shown only on hover.
     s2 = """<section class="u-align-center u-black u-clearfix u-section-2" id="sec-gal">
       <div class="u-clearfix u-sheet u-sheet-1">
-        <h4 class="u-align-center u-text u-text-1">Survey images</h4>
+        <h4 class="u-align-center u-text u-text-1">Project images</h4>
         <p class="u-align-justify u-text u-text-2">The images below may be used for
-        presentations and outreach with credit to the MAGNHIFFIC survey and SARAO/MeerKAT.
+        presentations and outreach with credit to the MAGNHIFFIC project and SARAO/MeerKAT.
         [Placeholder &ndash; add sample posters and per-target images as they are produced.]</p>
         %s
       </div>
@@ -2743,12 +2749,12 @@ def build_gallery():
 # ---- Releases
 
 RELEASE_POLICY = (
-    'This page contains information on the MAGNHIFFIC survey data and links to '
+    'This page contains information on the MAGNHIFFIC project data and links to '
     'the data repositories. If you are planning to use these MAGNHIFFIC data '
-    'please familiarise yourself with the survey policy document first. Using '
+    'please familiarise yourself with the project policy document first. Using '
     'the data implicitly assumes you agree with these policies.&nbsp;<br>'
-    '<br>[Placeholder \u2014 add a link to the MAGNHIFFIC survey policy PDF, e.g. '
-    'files/MAGNHIFFIC_Survey_Policies.pdf; see REVIEW_NOTES.md]&nbsp;')
+    '<br>[Placeholder \u2014 add a link to the MAGNHIFFIC project policy PDF, e.g. '
+    'files/MAGNHIFFIC_Project_Policies.pdf; see REVIEW_NOTES.md]&nbsp;')
 
 RELEASES = [
     ("Internal Data Release 1",
@@ -2792,7 +2798,7 @@ def build_releases():
     </section>""" % (sec_no, sec_id, heading, body)
 
     h1 = ('<h2 class="u-text u-text-1">Data Releases</h2>\n'
-          '                  <h4 class="u-align-center u-text u-text-3">Survey Policies</h4>')
+          '                  <h4 class="u-align-center u-text u-text-3">Project Policies</h4>')
     secs = [band(1, "carousel_0fe1", h1, RELEASE_POLICY, 1)]
     for i, (title, body) in enumerate(RELEASES, 2):
         body = body.replace("{SAMPLE}", link("Sample.html", "sample", i))
@@ -2875,7 +2881,7 @@ def build_all():
     build_sample(rows)
     build_publications()
     build_team()
-    build_public_data()
+    build_public_data(rows)
     build_contact()
     build_observations(rows)
     build_data()
