@@ -11,11 +11,12 @@
 
 .u-section-1 .u-join-title {
   font-weight: 700;
-  margin: 32px 0 0;
+  margin: 44px 0 0;
 }
 
 .u-section-1 .u-join-text {
-  margin: 10px 0 0;
+  line-height: 1.8;
+  margin: 18px 0 0;
 }
 
 .u-section-1 .u-btn {

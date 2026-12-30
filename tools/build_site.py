@@ -23,10 +23,14 @@ SITE = "../docs"   # GitHub Pages publishing root
 THEME = {
     # --- fonts.  Any family that is not websafe must ALSO be listed in
     #     GOOGLE_FONTS below, or the browser falls back silently.
-    "body_font":      "'Open Sans', sans-serif",   # paragraphs, tables, nav
-    "heading_font":   "Roboto, sans-serif",        # h1-h6
-    "display_font":   "'Cantata One', serif",      # Home hero title + strapline
-    "wordmark_font":  "Roboto, sans-serif",        # MAGNHIFFIC in the black bar
+    #     Same fonts as the newsletter and the project policy (user,
+    #     2026-12-30): Josefin Sans only for MAGNHIFFIC and the black band,
+    #     Lato for everything else.
+    "body_font":      "Lato, sans-serif",             # paragraphs, tables
+    "heading_font":   "Lato, sans-serif",             # h1-h6
+    "display_font":   "'Josefin Sans', sans-serif",   # Home hero title + strapline
+    "wordmark_font":  "'Josefin Sans', sans-serif",   # MAGNHIFFIC in the black bar
+    "nav_font":       "'Josefin Sans', sans-serif",   # menu in the black bar
 
     # --- sizes.  root_size scales the entire site (everything else is rem).
     "root_size":      "16px",
@@ -36,7 +40,8 @@ THEME = {
 
     # --- weight and letter-spacing of the display elements
     "heading_weight": "700",
-    "hero_weight":    "900",
+    "hero_weight":    "600",
+    "wordmark_weight": "600",
     "hero_tracking":  "4px",
 
     # --- colours
@@ -61,9 +66,8 @@ THEME = {
 # Google Fonts to load, in the API's own syntax (family, then the weights you
 # actually use — loading fewer weights makes the page faster).  Spaces are "+".
 GOOGLE_FONTS = [
-    "Roboto:100,300,400,500,700,900",
-    "Open+Sans:300,300i,400,400i,600,600i,700,700i",
-    "Cantata+One",
+    "Lato:300,400,400i,700,700i",
+    "Josefin+Sans:400,600",
 ]
 
 # Back-compatible aliases: the rest of the script reads these two names.
@@ -302,7 +306,12 @@ h1, h2, h3, h4, h5, h6 {
 .u-header .u-wordmark .u-wordmark-text {
   font-family: %(wordmark_font)s;
   font-size: %(wordmark_size)s;
+  font-weight: %(wordmark_weight)s;
 }
+
+/* Menu, in the same bar (and its phone version) */
+.u-header .u-nav-link,
+.u-sidenav .u-nav-link { font-family: %(nav_font)s; }
 
 /* Home hero */
 .u-hero-wordmark {
@@ -1053,7 +1062,7 @@ def build_home():
   font-size: 1.125rem;
   width: 894px;
   font-weight: normal;
-  margin: 46px auto 60px;%(hf)s
+  margin: 46px auto 60px;
 }
 
 .u-section-1 .u-btn-1 {
@@ -1530,13 +1539,14 @@ def _cutout_view_page(name, prev_name, next_name):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>%(name)s — RGB cutouts</title>
+<link rel="stylesheet" href="%(fonts)s">
 <style>
-  body { background: #000; color: #fff; font-family: 'Open Sans', sans-serif;
+  body { background: #000; color: #fff; font-family: %(body_font)s;
          margin: 0; }
   .back { display: inline-block; padding: 20px 24px; color: #478ac9;
           text-decoration: none; font-size: 0.9rem; }
   .back:hover { text-decoration: underline; }
-  h1 { text-align: center; font-family: Roboto, sans-serif; font-weight: 700;
+  h1 { text-align: center; font-family: %(heading_font)s; font-weight: 700;
        font-size: 1.75rem; margin: 0 0 40px; }
   .wrap { display: flex; align-items: flex-start; justify-content: center;
           flex-wrap: wrap; gap: 50px; padding: 0 20px 70px; }
@@ -1577,7 +1587,9 @@ def _cutout_view_page(name, prev_name, next_name):
   </div>
 </body></html>
 """ % {"name": name, "slug": slug, "prev_slug": prev_slug, "next_slug": next_slug,
-       "prev_name": prev_name, "next_name": next_name}
+       "prev_name": prev_name, "next_name": next_name,
+       "fonts": google_fonts_url(), "body_font": THEME["body_font"],
+       "heading_font": THEME["heading_font"]}
 
 
 def build_cutout_viewers(rows):
@@ -1933,24 +1945,24 @@ def build_publications():
 .u-section-1 .u-text-4 {
   font-weight: 700;
   font-size: 1.25rem;
-  margin: 18px auto 0;
+  margin: 28px auto 0;
 }
 
 .u-section-1 .u-text-5 {
   font-size: 0.9375rem;
-  margin: 6px 0 0;
+  margin: 12px 0 0;
 }
 
 /* Sized so that each title + reference fits on one line at laptop widths. */
 .u-section-1 .u-pub-list {
   font-size: 0.9375rem;
   line-height: 1.6;
-  margin: 6px 0 0;
+  margin: 12px 0 0;
   padding-left: 24px;
 }
 
 .u-section-1 .u-pub-list li {
-  margin: 3px 0 0;
+  margin: 6px 0 0;
 }
 
 .u-section-1 .u-btn-1,
@@ -2802,11 +2814,12 @@ def build_join_us():
 
 .u-section-1 .u-join-title {
   font-weight: 700;
-  margin: 32px 0 0;
+  margin: 44px 0 0;
 }
 
 .u-section-1 .u-join-text {
-  margin: 10px 0 0;
+  line-height: 1.8;
+  margin: 18px 0 0;
 }
 
 .u-section-1 .u-btn {

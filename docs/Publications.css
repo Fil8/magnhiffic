@@ -30,24 +30,24 @@
 .u-section-1 .u-text-4 {
   font-weight: 700;
   font-size: 1.25rem;
-  margin: 18px auto 0;
+  margin: 28px auto 0;
 }
 
 .u-section-1 .u-text-5 {
   font-size: 0.9375rem;
-  margin: 6px 0 0;
+  margin: 12px 0 0;
 }
 
 /* Sized so that each title + reference fits on one line at laptop widths. */
 .u-section-1 .u-pub-list {
   font-size: 0.9375rem;
   line-height: 1.6;
-  margin: 6px 0 0;
+  margin: 12px 0 0;
   padding-left: 24px;
 }
 
 .u-section-1 .u-pub-list li {
-  margin: 3px 0 0;
+  margin: 6px 0 0;
 }
 
 .u-section-1 .u-btn-1,

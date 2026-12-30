@@ -7,16 +7,18 @@ top of `tools/build_site.py`:
 
 ```python
 THEME = {
-    "body_font":     "'Open Sans', sans-serif",   # paragraphs, tables, nav
-    "heading_font":  "Roboto, sans-serif",        # h1-h6
-    "display_font":  "'Cantata One', serif",      # Home hero title + strapline
-    "wordmark_font": "Roboto, sans-serif",        # MAGNHIFFIC in the black bar
+    "body_font":     "Lato, sans-serif",            # paragraphs, tables
+    "heading_font":  "Lato, sans-serif",            # h1-h6
+    "display_font":  "'Josefin Sans', sans-serif",  # Home hero title + strapline
+    "wordmark_font": "'Josefin Sans', sans-serif",  # MAGNHIFFIC in the black bar
+    "nav_font":      "'Josefin Sans', sans-serif",  # menu in the black bar
     "root_size":     "16px",                      # scales the whole site
     "body_size":     "1rem",
     "hero_size":     "4.5rem",
     "wordmark_size": "1.75rem",
     "heading_weight":"700",
-    "hero_weight":   "900",
+    "hero_weight":   "600",
+    "wordmark_weight": "600",
     "hero_tracking": "4px",
     "accent":        "#478ac9",   # links, inline buttons, star hover
     "text_color":    "#3e3e3e",
