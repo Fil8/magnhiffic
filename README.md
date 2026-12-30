@@ -34,7 +34,7 @@ then open <http://localhost:8000/>. Opening the `.html` files directly with
 | `Public-Data-Release.html` | Public Data | |
 | `Team.html` | Team | |
 | `Contact.html` | Contact | |
-| `Join-Us.html` | Join Us | how to join, project policy PDF |
+| `Join-Us.html` | Join Us | how to join |
 | `Data.html` | Team Data | password gate |
 | `Gallery.html` | Gallery | password gate |
 | `Releases.html` | Releases | password gate |

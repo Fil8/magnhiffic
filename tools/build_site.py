@@ -2801,6 +2801,8 @@ def build_gallery():
 # ---- Join Us (public)
 
 # Source: MAGNHIFFIC/newsletter/policy/ (LaTeX). Copy the new PDF here by hand.
+# Draft for the team: linked only from the gated Releases page. It goes back on
+# Join Us with the data release.
 POLICY_PDF = "files/MAGNHIFFIC_project_policy.pdf"
 
 JOIN_US = [
@@ -2814,10 +2816,6 @@ JOIN_US = [
     ("On-going projects",
      'Before you start a project, check the {PROJECTS} (team password needed) '
      'to see what others are working on.&nbsp;'),
-    ("Project policy",
-     'The {POLICY} explains which data are available, how to start or join a '
-     'project, and how we deal with papers, authorship and acknowledgements. '
-     'Please read it before you use the data.&nbsp;'),
 ]
 
 
@@ -2827,10 +2825,7 @@ def build_join_us():
         '\n        <p class="u-align-justify u-text u-join-text"> %s\n        </p>'
         % (t, b) for t, b in JOIN_US)
     blocks = blocks.replace(
-        "{PROJECTS}", link("Projects.html", "list of on-going projects", 1)
-    ).replace(
-        "{POLICY}", link(POLICY_PDF, "MAGNHIFFIC project policy", 2,
-                         external=True))
+        "{PROJECTS}", link("Projects.html", "list of on-going projects", 1))
     s1 = """<section class="u-black u-clearfix u-section-1" id="sec-join-us">
       <div class="u-clearfix u-sheet u-sheet-1">
         <h2 class="u-text u-text-1">Join Us</h2>%s
@@ -2838,7 +2833,7 @@ def build_join_us():
     </section>""" % blocks
     write("Join-Us.html",
           page("Join Us", "Join-Us.css", [s1],
-               "How to join MAGNHIFFIC projects, and the project policy."))
+               "How to join MAGNHIFFIC projects."))
     write_css("Join-Us.css", """.u-section-1 .u-sheet-1 {
   min-height: 526px;
   padding: 60px 0;
