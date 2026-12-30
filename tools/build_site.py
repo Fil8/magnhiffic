@@ -2892,28 +2892,20 @@ def build_releases():
 
 # ---- Projects
 
-# (title, who leads it, description). The password does NOT protect this list
-# and the repository is public: nothing confidential here (no proposal ideas).
-PROJECTS_LIST = [
-    ("Neutral hydrogen in Centaurus A", "F. M. Maccagni",
-     "Paper in preparation. Contributors are welcome."),
-    ("VST imaging of the sample", "F. M. Maccagni",
-     "Completing the g, r, i and H&alpha; imaging of the galaxies still under "
-     "way."),
-    ("Deep continuum and polarisation (4K data)", "to be decided",
-     "The data are still to be reduced."),
-]
+# The list is a password-protected PDF on the Drive (source: newsletter/projects/,
+# outside this repository), because this page and this repository are public.
+PROJECTS_URL = ("https://drive.google.com/file/d/"
+                "1DhXT0yDWgB-b3cGSIkgHanBUVAnd02hN/view?usp=sharing")
 
 
 def build_projects():
     build_gate("Projects", "Projects")
 
-    body = ('The list below gives an overview of MAGNHIFFIC papers and projects '
-            'in progress. To join one, write to the person who leads it. To '
-            'start a new one, see %s.&nbsp;<br>'
-            % link("Join-Us.html", "Join Us", 1))
-    body += "".join('<br><b>%s</b><br>Lead: %s<br>%s<br>' % p
-                    for p in PROJECTS_LIST)
+    body = ('The %s is on the Drive. To open it, ask F. Maccagni for the '
+            'password.<br><br>To join a project, write to its leading authors. '
+            'To start a new one, see %s.'
+            % (link(PROJECTS_URL, "list of on-going MAGNHIFFIC projects", 1),
+               link("Join-Us.html", "Join Us", 2)))
     s1 = """<section class="u-black u-clearfix u-section-1" id="carousel_0fe1">
       <div class="u-clearfix u-sheet u-sheet-1">
         <h2 class="u-text u-text-default u-text-1">Papers and Projects in Progress</h2>

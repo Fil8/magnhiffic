@@ -67,7 +67,7 @@ constant near the top of the relevant function:
 | publications | `PUB_BACKGROUND` |
 | data releases | `RELEASES` |
 | Join Us page | `JOIN_US` |
-| project list (gated) | `PROJECTS_LIST` |
+| link to the project list on the Drive (gated) | `PROJECTS_URL` |
 | gate password | `TEAM_PASSWORD` |
 | sample table | `sample_table.csv` |
 
