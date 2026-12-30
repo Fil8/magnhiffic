@@ -13,9 +13,11 @@ THEME = {
     "wordmark_font": "'Josefin Sans', sans-serif",  # MAGNHIFFIC in the black bar
     "nav_font":      "'Josefin Sans', sans-serif",  # menu in the black bar
     "root_size":     "16px",                      # scales the whole site
-    "body_size":     "1rem",
+    "body_size":     "1.125rem",
+    "body_leading":  "1.7",       # line spacing of the text
+    "nav_size":      "1.25rem",   # menu in the black bar
     "hero_size":     "4.5rem",
-    "wordmark_size": "1.75rem",
+    "wordmark_size": "2rem",
     "heading_weight":"700",
     "hero_weight":   "600",
     "wordmark_weight": "600",

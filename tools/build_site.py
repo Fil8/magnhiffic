@@ -34,9 +34,11 @@ THEME = {
 
     # --- sizes.  root_size scales the entire site (everything else is rem).
     "root_size":      "16px",
-    "body_size":      "1rem",
+    "body_size":      "1.125rem",
+    "body_leading":   "1.7",        # line spacing of the text
+    "nav_size":       "1.25rem",    # menu in the black bar
     "hero_size":      "4.5rem",     # Home hero title, desktop
-    "wordmark_size":  "1.75rem",
+    "wordmark_size":  "2rem",
 
     # --- weight and letter-spacing of the display elements
     "heading_weight": "700",
@@ -291,8 +293,30 @@ def write_theme_css():
 .u-body {
   font-family: %(body_font)s;
   font-size: %(body_size)s;
+  line-height: %(body_leading)s;
   color: %(text_color)s;
+  /* White on black looks bolder than it is: draw it thinner and slightly
+     spaced, or the letters run together. */
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* Short pages: black down to the bottom of the window, footer at the end. */
+body.u-body {
+  background-color: %(dark_bg)s;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body.u-body > * { flex-shrink: 0; }
+body.u-body > .u-footer { margin-top: auto; }
+
+/* Password prompt: its section has no colours of its own. */
+section:has(> .u-sheet .u-password-control) { color: #ffffff; }
+.u-password-control .u-input { color: #ffffff; background-color: transparent; }
+.u-password-control .u-input::placeholder { color: #b3b3b3; opacity: 1; }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: %(heading_font)s;
@@ -312,6 +336,11 @@ h1, h2, h3, h4, h5, h6 {
 /* Menu, in the same bar (and its phone version) */
 .u-header .u-nav-link,
 .u-sidenav .u-nav-link { font-family: %(nav_font)s; }
+
+.u-header .u-nav-1 > .u-nav-item > .u-nav-link,
+.u-sidenav .u-nav-link { font-size: %(nav_size)s; }
+
+.u-header .u-nav-popup .u-nav-link { font-size: 1.125rem; }
 
 /* Home hero */
 .u-hero-wordmark {
@@ -528,7 +557,7 @@ def home_sec2_css():
 }
 
 .u-section-2 .u-text-2 {
-  line-height: 1.4;
+  line-height: 1.6;
   margin: 20px 0 0;
 }
 
@@ -1349,14 +1378,14 @@ def build_science():
 /* Same size as the Team Gallery captions. */
 .u-section-1 .u-science-caption {
   max-width: 500px;
-  font-size: 0.8125rem;
-  line-height: 1.45;
+  font-size: 0.9375rem;
+  line-height: 1.5;
   margin: 10px auto 0;
   text-align: left;
 }
 
 .u-section-1 .u-text-2 {
-  font-weight: 300;
+  font-weight: 400;
   font-size: 1.125rem;
   margin: 0;
 }
@@ -1762,7 +1791,7 @@ def build_sample(rows):
 }
 
 .u-section-2 .u-table-entity-1 {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .u-section-2 .u-table-header-1 {
@@ -1917,9 +1946,8 @@ def build_publications():
   background-image: none;
 }
 
-/* Header and footer take about 164px; fill the rest of a tall window. */
 .u-section-1 .u-sheet-1 {
-  min-height: calc(100vh - 164px);
+  min-height: 0;
 }
 
 .u-section-1 .u-layout-wrap-1 {
@@ -1932,7 +1960,7 @@ def build_publications():
 }
 
 .u-section-1 .u-container-layout-1 {
-  padding: 10px 0;
+  padding: 6px 0;
 }
 
 .u-section-1 .u-text-1 {
@@ -1949,20 +1977,20 @@ def build_publications():
 }
 
 .u-section-1 .u-text-5 {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   margin: 12px 0 0;
 }
 
 /* Sized so that each title + reference fits on one line at laptop widths. */
 .u-section-1 .u-pub-list {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.6;
   margin: 12px 0 0;
   padding-left: 24px;
 }
 
 .u-section-1 .u-pub-list li {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
 }
 
 .u-section-1 .u-btn-1,
@@ -2317,7 +2345,7 @@ def build_observations(rows):
 }
 
 .u-section-2 .u-table-entity-1 {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
 }
 
 .u-section-2 .u-table-header-1 {
@@ -2679,8 +2707,8 @@ def build_gallery():
 }
 
 .u-section-2 .u-home-gallery-caption {
-  font-size: 0.8125rem;
-  line-height: 1.45;
+  font-size: 0.9375rem;
+  line-height: 1.5;
   margin: 8px 0 0;
   text-align: left;
 }

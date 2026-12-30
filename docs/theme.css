@@ -7,9 +7,31 @@
 
 .u-body {
   font-family: Lato, sans-serif;
-  font-size: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
   color: #3e3e3e;
+  /* White on black looks bolder than it is: draw it thinner and slightly
+     spaced, or the letters run together. */
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+/* Short pages: black down to the bottom of the window, footer at the end. */
+body.u-body {
+  background-color: #000000;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+body.u-body > * { flex-shrink: 0; }
+body.u-body > .u-footer { margin-top: auto; }
+
+/* Password prompt: its section has no colours of its own. */
+section:has(> .u-sheet .u-password-control) { color: #ffffff; }
+.u-password-control .u-input { color: #ffffff; background-color: transparent; }
+.u-password-control .u-input::placeholder { color: #b3b3b3; opacity: 1; }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: Lato, sans-serif;
@@ -22,13 +44,18 @@ h1, h2, h3, h4, h5, h6 {
 /* Header wordmark (the black bar) */
 .u-header .u-wordmark .u-wordmark-text {
   font-family: 'Josefin Sans', sans-serif;
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 600;
 }
 
 /* Menu, in the same bar (and its phone version) */
 .u-header .u-nav-link,
 .u-sidenav .u-nav-link { font-family: 'Josefin Sans', sans-serif; }
+
+.u-header .u-nav-1 > .u-nav-item > .u-nav-link,
+.u-sidenav .u-nav-link { font-size: 1.25rem; }
+
+.u-header .u-nav-popup .u-nav-link { font-size: 1.125rem; }
 
 /* Home hero */
 .u-hero-wordmark {

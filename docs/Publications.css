@@ -2,9 +2,8 @@
   background-image: none;
 }
 
-/* Header and footer take about 164px; fill the rest of a tall window. */
 .u-section-1 .u-sheet-1 {
-  min-height: calc(100vh - 164px);
+  min-height: 0;
 }
 
 .u-section-1 .u-layout-wrap-1 {
@@ -17,7 +16,7 @@
 }
 
 .u-section-1 .u-container-layout-1 {
-  padding: 10px 0;
+  padding: 6px 0;
 }
 
 .u-section-1 .u-text-1 {
@@ -34,20 +33,20 @@
 }
 
 .u-section-1 .u-text-5 {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   margin: 12px 0 0;
 }
 
 /* Sized so that each title + reference fits on one line at laptop widths. */
 .u-section-1 .u-pub-list {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.6;
   margin: 12px 0 0;
   padding-left: 24px;
 }
 
 .u-section-1 .u-pub-list li {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
 }
 
 .u-section-1 .u-btn-1,
