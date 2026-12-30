@@ -87,7 +87,8 @@ inside `footer()`.
   (`images/adres.png`) to deter harvesting; do the same or edit the paragraph.
 - **Public Data Release**, **Releases**, **Projects**, **Gallery** — drafted
   structure, placeholder content, no repository links (none exist yet).
-- **Survey policy PDF** — the template linked one; MAGNHIFFIC has none.
+- **Project policy PDF** — `docs/files/MAGNHIFFIC_project_policy.pdf`, linked from
+  Join Us and Releases. Its LaTeX source is outside this repo (`newsletter/policy/`).
 
 ## 6. The password gate is obscurity, not security
 

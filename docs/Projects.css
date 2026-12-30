@@ -103,9 +103,14 @@
   }
 }
 
+.u-section-1 .u-btn {
+  background-image: none;
+  padding: 0;
+}
+
 .u-section-1 .u-text-2 {
   width: 940px;
-  margin: 20px auto 60px;
+  margin: 20px 6px 60px;
 }
 
 @media (max-width: 1199px) {

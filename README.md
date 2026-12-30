@@ -34,6 +34,7 @@ then open <http://localhost:8000/>. Opening the `.html` files directly with
 | `Public-Data-Release.html` | Public Data | |
 | `Team.html` | Team | |
 | `Contact.html` | Contact | |
+| `Join-Us.html` | Join Us | how to join, project policy PDF |
 | `Data.html` | Team Data | password gate |
 | `Gallery.html` | Gallery | password gate |
 | `Releases.html` | Releases | password gate |
@@ -65,6 +66,8 @@ constant near the top of the relevant function:
 | team list | `TEAM` |
 | publications | `PUB_BACKGROUND` |
 | data releases | `RELEASES` |
+| Join Us page | `JOIN_US` |
+| project list (gated) | `PROJECTS_LIST` |
 | gate password | `TEAM_PASSWORD` |
 | sample table | `sample_table.csv` |
 

@@ -85,6 +85,7 @@ NAV = [
                                                  ("Public-Data-Release.html", "Data")]),
     ("Publications.html",        "Publications",[]),
     ("Team.html",                "Team",        []),
+    ("Join-Us.html",             "Join Us",     []),
     ("Gallery.html",             "Gallery",     []),
 ]
 # Contact.html and Public-Data-Release.html are still built (build_contact,
@@ -2747,6 +2748,73 @@ def build_gallery():
     write_css("Team-Gallery.css", tpl_css("_gallery_sec1.css") + "\n\n" + sec2)
 
 
+# ---- Join Us (public)
+
+# Source: MAGNHIFFIC/newsletter/policy/ (LaTeX). Copy the new PDF here by hand.
+POLICY_PDF = "files/MAGNHIFFIC_project_policy.pdf"
+
+JOIN_US = [
+    ("How to join",
+     'MAGNHIFFIC is a small and informal project, and new ideas are welcome. '
+     'All team members can join the on-going projects or propose new ones. New '
+     'projects are announced in the team newsletter, which asks team members to '
+     'express their interest in joining.&nbsp;<br>'
+     '<br>If you are not in the team and would like to work with us, write to '
+     'the PI (F. Maccagni).&nbsp;'),
+    ("On-going projects",
+     'Before you start a project, check the {PROJECTS} (team password needed) '
+     'to see what others are working on.&nbsp;'),
+    ("Project policy",
+     'The {POLICY} explains which data are available, how to start or join a '
+     'project, and how we deal with papers, authorship and acknowledgements. '
+     'Please read it before you use the data.&nbsp;'),
+]
+
+
+def build_join_us():
+    blocks = "".join(
+        '\n        <h4 class="u-text u-join-title">%s</h4>'
+        '\n        <p class="u-align-justify u-text u-join-text"> %s\n        </p>'
+        % (t, b) for t, b in JOIN_US)
+    blocks = blocks.replace(
+        "{PROJECTS}", link("Projects.html", "list of on-going projects", 1)
+    ).replace(
+        "{POLICY}", link(POLICY_PDF, "MAGNHIFFIC project policy", 2,
+                         external=True))
+    s1 = """<section class="u-black u-clearfix u-section-1" id="sec-join-us">
+      <div class="u-clearfix u-sheet u-sheet-1">
+        <h2 class="u-text u-text-1">Join Us</h2>%s
+      </div>
+    </section>""" % blocks
+    write("Join-Us.html",
+          page("Join Us", "Join-Us.css", [s1],
+               "How to join MAGNHIFFIC projects, and the project policy."))
+    write_css("Join-Us.css", """.u-section-1 .u-sheet-1 {
+  min-height: 526px;
+  padding: 60px 0;
+}
+
+.u-section-1 .u-text-1 {
+  font-weight: 700;
+  font-size: 2.25rem;
+  margin: 0;
+}
+
+.u-section-1 .u-join-title {
+  font-weight: 700;
+  margin: 32px 0 0;
+}
+
+.u-section-1 .u-join-text {
+  margin: 10px 0 0;
+}
+
+.u-section-1 .u-btn {
+  background-image: none;
+  padding: 0;
+}""")
+
+
 # ---- Releases
 
 RELEASE_POLICY = (
@@ -2754,8 +2822,8 @@ RELEASE_POLICY = (
     'the data repositories. If you are planning to use these MAGNHIFFIC data '
     'please familiarise yourself with the project policy document first. Using '
     'the data implicitly assumes you agree with these policies.&nbsp;<br>'
-    '<br>[Placeholder \u2014 add a link to the MAGNHIFFIC project policy PDF, e.g. '
-    'files/MAGNHIFFIC_Project_Policies.pdf; see REVIEW_NOTES.md]&nbsp;')
+    '<br>%s&nbsp;' % link(POLICY_PDF, "MAGNHIFFIC project policy (PDF)", 1,
+                          external=True))
 
 RELEASES = [
     ("Internal Data Release 1",
@@ -2824,13 +2892,28 @@ def build_releases():
 
 # ---- Projects
 
+# (title, who leads it, description). The password does NOT protect this list
+# and the repository is public: nothing confidential here (no proposal ideas).
+PROJECTS_LIST = [
+    ("Neutral hydrogen in Centaurus A", "F. M. Maccagni",
+     "Paper in preparation. Contributors are welcome."),
+    ("VST imaging of the sample", "F. M. Maccagni",
+     "Completing the g, r, i and H&alpha; imaging of the galaxies still under "
+     "way."),
+    ("Deep continuum and polarisation (4K data)", "to be decided",
+     "The data are still to be reduced."),
+]
+
+
 def build_projects():
     build_gate("Projects", "Projects")
 
     body = ('The list below gives an overview of MAGNHIFFIC papers and projects '
-            'in progress.&nbsp;<br>'
-            '<br>[Placeholder \u2014 link the shared project document, or list the '
-            'projects here directly; see REVIEW_NOTES.md]&nbsp;')
+            'in progress. To join one, write to the person who leads it. To '
+            'start a new one, see %s.&nbsp;<br>'
+            % link("Join-Us.html", "Join Us", 1))
+    body += "".join('<br><b>%s</b><br>Lead: %s<br>%s<br>' % p
+                    for p in PROJECTS_LIST)
     s1 = """<section class="u-black u-clearfix u-section-1" id="carousel_0fe1">
       <div class="u-clearfix u-sheet u-sheet-1">
         <h2 class="u-text u-text-default u-text-1">Papers and Projects in Progress</h2>
@@ -2842,9 +2925,14 @@ def build_projects():
                     "MAGNHIFFIC papers and projects in progress.")
     write_css("Projects.css", tpl_css("_projects_sec1.css") + """
 
+.u-section-1 .u-btn {
+  background-image: none;
+  padding: 0;
+}
+
 .u-section-1 .u-text-2 {
   width: 940px;
-  margin: 20px auto 60px;
+  margin: 20px 6px 60px;
 }
 
 @media (max-width: 1199px) {
@@ -2888,6 +2976,7 @@ def build_all():
     build_data()
     build_public_gallery()
     build_gallery()
+    build_join_us()
     build_releases()
     build_projects()
     shutil.copy2(os.path.join(TPL, "Page-Password-Template.css"),
