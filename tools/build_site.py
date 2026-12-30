@@ -2800,10 +2800,8 @@ def build_gallery():
 
 # ---- Join Us (public)
 
-# Source: MAGNHIFFIC/newsletter/policy/ (LaTeX). Copy the new PDF here by hand.
-# Draft for the team: linked only from the gated Releases page. It goes back on
-# Join Us with the data release.
-POLICY_PDF = "files/MAGNHIFFIC_project_policy.pdf"
+# The project policy is a draft sent to the team by e-mail (source:
+# MAGNHIFFIC/newsletter/policy/). It goes online with the data release.
 
 JOIN_US = [
     ("How to join",
@@ -2866,10 +2864,10 @@ def build_join_us():
 RELEASE_POLICY = (
     'This page contains information on the MAGNHIFFIC project data and links to '
     'the data repositories. If you are planning to use these MAGNHIFFIC data '
-    'please familiarise yourself with the project policy document first. Using '
-    'the data implicitly assumes you agree with these policies.&nbsp;<br>'
-    '<br>%s&nbsp;' % link(POLICY_PDF, "MAGNHIFFIC project policy (PDF)", 1,
-                          external=True))
+    'please familiarise yourself with the project policy first. Using the data '
+    'implicitly assumes you agree with it.&nbsp;<br>'
+    '<br>The policy is a draft, sent to the team members: ask F. Maccagni for '
+    'a copy.&nbsp;')
 
 RELEASES = [
     ("Internal Data Release 1",
