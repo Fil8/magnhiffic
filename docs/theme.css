@@ -53,9 +53,19 @@ h1, h2, h3, h4, h5, h6 {
 .u-sidenav .u-nav-link { font-family: 'Josefin Sans', sans-serif; }
 
 .u-header .u-nav-1 > .u-nav-item > .u-nav-link,
-.u-sidenav .u-nav-link { font-size: 1.25rem; }
+.u-sidenav .u-nav-link { font-size: 1.5rem; }
 
-.u-header .u-nav-popup .u-nav-link { font-size: 1.125rem; }
+/* Larger letters, same total width: less space between the items. The
+   padding is an inline style in the markup, hence !important. */
+.u-header .u-nav-1 > .u-nav-item > .u-nav-link {
+  padding: 8px 13px !important;
+  letter-spacing: 0;
+}
+
+.u-header .u-nav-popup .u-nav-link {
+  font-size: 1.25rem;
+  padding-left: 13px !important;
+}
 
 /* Home hero */
 .u-hero-wordmark {

@@ -36,7 +36,7 @@ THEME = {
     "root_size":      "16px",
     "body_size":      "1.125rem",
     "body_leading":   "1.7",        # line spacing of the text
-    "nav_size":       "1.25rem",    # menu in the black bar
+    "nav_size":       "1.5rem",     # menu in the black bar
     "hero_size":      "4.5rem",     # Home hero title, desktop
     "wordmark_size":  "2rem",
 
@@ -340,7 +340,17 @@ h1, h2, h3, h4, h5, h6 {
 .u-header .u-nav-1 > .u-nav-item > .u-nav-link,
 .u-sidenav .u-nav-link { font-size: %(nav_size)s; }
 
-.u-header .u-nav-popup .u-nav-link { font-size: 1.125rem; }
+/* Larger letters, same total width: less space between the items. The
+   padding is an inline style in the markup, hence !important. */
+.u-header .u-nav-1 > .u-nav-item > .u-nav-link {
+  padding: 8px 13px !important;
+  letter-spacing: 0;
+}
+
+.u-header .u-nav-popup .u-nav-link {
+  font-size: 1.25rem;
+  padding-left: 13px !important;
+}
 
 /* Home hero */
 .u-hero-wordmark {
